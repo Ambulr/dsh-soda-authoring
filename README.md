@@ -1,41 +1,43 @@
 # dsh-soda-authoring
 
-一个 **skill 包**：把「怎么给 DeepSeek Harness 写 skill 和插件」写成模型能直接照着做的操作手册。
+**English** | [中文](README.zh.md)
 
-它不提供工具、不监听事件 —— Host 侧的 `apply()` 是空的，作用全在 `skills/dsh-soda-authoring/SKILL.md` 里。
+A **skill package**: a handbook the model can follow directly for "how to write a skill or a plugin for DeepSeek Harness".
 
-## 它解决什么
+It ships no tools and listens to no events — the Host-side `apply()` is empty. Everything lives in `skills/dsh-soda-authoring/SKILL.md`.
 
-DSH 的插件机制坑很多，而且**多数坑不报错、只静默失败**：
+## The problem it solves
 
-- skill 放深一层（`a/b/SKILL.md`）→ 永远不加载，面板却可能显示「已装」
-- frontmatter 的调用键写成 camelCase → **整条 skill 被丢弃**，只留一行日志
-- `name` 和目录名不一致 → `skill` 工具报 unknown
-- profile 里只加依赖、忘了往 `dsh.profile.bundles` 加一项 → 插件永远不加载
-- 手写 profile 的 `package.json` / `cordis.patch.yml` → 每次改动都要审批，还容易写错
+DSH's plugin machinery has a lot of sharp edges, and **most of them do not error — they fail silently**:
 
-这份手册把这些整理成：30 秒判断（skill 还是插件）、六个 skill 根目录的优先级、frontmatter 校验规则、装进 profile 的正确顺序、patch 语法要点、12 个真实坑的「症状 → 查什么」。
+- a skill one level too deep (`a/b/SKILL.md`) → never loads, while the panel may still say "installed"
+- a camelCase key in the frontmatter → **the whole skill is dropped**, leaving one log line
+- `name` that does not match the directory name → the `skill` tool reports unknown
+- adding a dependency to the profile but forgetting the entry in `dsh.profile.bundles` → the plugin never loads
+- hand-editing the profile's `package.json` / `cordis.patch.yml` → every change needs approval, and it is easy to get wrong
 
-## 内容
+The handbook turns all of that into: a 30-second decision (skill or plugin), the priority order of the six skill roots, frontmatter validation rules, the correct order for installing into a profile, patch syntax essentials, and a "symptom → what to check" table for 12 real pitfalls.
+
+## Contents
 
 ```
-SKILL.md   10 KB，八节：判断 / 放哪 / 怎么写 / 加载机制 / 排查表 / 插件结构 / 坑表 / 三条经验
+SKILL.md   10 KB, eight sections: decision / where to put it / how to write it / load mechanics / troubleshooting table / plugin anatomy / pitfall table / three lessons
 ```
 
-## 安装
+## Install
 
 ```bash
 dsh plugin --profile <profile> add dsh-soda-authoring
 ```
 
-或者直接把 `skills/dsh-soda-authoring/` 拷进 `~/.dsh/skills/`（skill 是热重载的，不用重启）。
+Or copy `skills/dsh-soda-authoring/` straight into `~/.dsh/skills/` (skills are hot-reloaded; no restart needed).
 
-> skill 目录必须是 `<root>/<name>/SKILL.md` 正好一层。嵌在 bundle 里的 `skills/<name>/SKILL.md` 会被插件装好，但**skill 根目录只扫一层**，所以从包内安装后仍需确认它出现在 `available_skills` 里。
+> A skill directory must be exactly `<root>/<name>/SKILL.md`, one level deep. A `skills/<name>/SKILL.md` nested inside a bundle is installed by the plugin, but **the skill root is only scanned one level deep**, so after installing from the package check that it shows up in `available_skills`.
 
-## 作者其他项目
+## Other projects by the author
 
-- [soda-memory-seed](https://github.com/Ambulr/soda-memory-seed) —— 给 AI 代理的记忆框架（文本 + git + 亲手判断）
-- [dsh-soda-todo-nag](https://github.com/Ambulr/dsh-soda-todo-nag) —— DeepSeek Harness 的 todo 纪律守卫
+- [soda-memory-seed](https://github.com/Ambulr/soda-memory-seed) — a memory framework for AI agents (text + git + hands-on judgement)
+- [dsh-soda-todo-nag](https://github.com/Ambulr/dsh-soda-todo-nag) — a todo-discipline guard for DeepSeek Harness
 
 ## License
 

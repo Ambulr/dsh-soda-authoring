@@ -9,7 +9,8 @@
   "files": [
     "index.js",
     "cordis.patch.yml",
-    "skills"
+    "skills",
+    "README.zh.md"
   ],
   "keywords": [
     "deepseek-harness",
